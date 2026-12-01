@@ -1,49 +1,55 @@
 {
-  "hash": "bce605fb",
-  "configHash": "db7d28ae",
-  "lockfileHash": "792eeae7",
-  "browserHash": "c4ac622d",
+  "hash": "18cb0d43",
+  "configHash": "709eeff3",
+  "lockfileHash": "60403603",
+  "browserHash": "25fd19e0",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "6cbf2097",
+      "fileHash": "2589843e",
       "needsInterop": false
     },
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "a91da074",
+      "fileHash": "ba83b8c9",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "01964c8c",
+      "fileHash": "6ca038af",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "9d10fe42",
+      "fileHash": "185b76ba",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "6474e91d",
+      "fileHash": "58b2b5ff",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "da8f09ab",
+      "fileHash": "478c5a9e",
       "needsInterop": false
+    },
+    "moment": {
+      "src": "../../../../../../node_modules/moment/moment.js",
+      "file": "moment.js",
+      "fileHash": "f149a0a3",
+      "needsInterop": true
     },
     "rxjs": {
       "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
       "file": "rxjs.js",
-      "fileHash": "ab5bbf24",
+      "fileHash": "36260ca9",
       "needsInterop": false
     }
   },

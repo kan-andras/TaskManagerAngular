@@ -5,6 +5,7 @@ import { Logout } from '../components/logout/logout';
 import { Profile } from '../components/profile/profile';
 import { Registration } from '../components/registration/registration';
 import { Tasks } from '../components/tasks/tasks';
+import { Taskform } from '../components/taskform/taskform';
 import { Notfound } from '../components/notfound/notfound';
 
 export const routes: Routes = [
@@ -13,6 +14,7 @@ export const routes: Routes = [
     {path: 'profile', component: Profile},
     {path: 'login', component: Login},
     {path: 'tasks', component: Tasks},
+    {path: 'add-task', component: Taskform},
     {path: 'logout', component: Logout},
     {path: '', redirectTo: '/home', pathMatch: 'full'},
     {path: '**', component: Notfound}

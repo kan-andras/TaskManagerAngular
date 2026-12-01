@@ -31,7 +31,15 @@ export class Login {
   ){}
 
   login(){
-    this.ApiService.login('users', {email: this.existuser.email, password: this.existuser.password}).subscribe({
+    const email = this.existuser.email.trim();
+    const password = this.existuser.password;
+
+    if (!email || !password) {
+      this.messageService.show('error', 'Hiányzó adat', 'Add meg az e-mail-címedet és a jelszavadat.', 'bi-exclamation-circle');
+      return;
+    }
+
+    this.ApiService.login('users', { email, password }).subscribe({
       next: (response) => {
         this.messageService.show('success', 'Sikeres bejelentkezés', 'A bejelentkezés sikeresen megtörtént.', 'bi-check-circle');
         // redirect to profile or home page after successful login

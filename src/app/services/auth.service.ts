@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -7,7 +8,7 @@ import { BehaviorSubject } from 'rxjs';
 
 export class AuthService {
 
-    private tokenName = 'TM2026';
+    private tokenName =  environment.tokenName;
 
     private isLoggedIn = new BehaviorSubject<boolean>(this.hasToken());
     isloggedIn$ = this.isLoggedIn.asObservable();

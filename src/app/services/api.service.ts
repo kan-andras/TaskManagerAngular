@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -8,7 +9,16 @@ import { HttpClient } from '@angular/common/http';
 export class ApiService {
     constructor(private http: HttpClient) {}
 
-    private server:string = 'http://localhost:3000/api';
+    private server:string = environment.serverUrl;
+    private tokenName:string = environment.tokenName;
+
+    tokenHeader(){
+      return {
+        headers: {
+          'Authorization': `Bearer ${sessionStorage.getItem(this.tokenName)}`
+        }
+      };
+    }
 
     //public routes
     readAll(table: string){
@@ -28,11 +38,15 @@ export class ApiService {
     }
 
     //private routes
-    selectAll(){}
+    selectAll(table: string){
+      return this.http.get(`${this.server}/${table}`, this.tokenHeader()); 
+    }
 
     select(){}
 
-    insert(){}
+    insert(table: string, data: any){
+      return this.http.post(`${this.server}/${table}`, data, this.tokenHeader());
+    }
 
     update(){}
 

@@ -1,1 +1,22 @@
-<p>taskform works!</p>
+<div class="py-5">
+  <h2>Feladat hozzáadása</h2>
+  <hr>
+
+  <form (ngSubmit)="addTask()" #taskForm="ngForm">
+    <div class="form-floating mb-3">
+      <input type="text" class="form-control" id="title" name="title" placeholder="Task title" [(ngModel)]="newTask.title" required maxlength="255">
+      <label for="title">Task Title</label>
+    </div>
+    <div class="form-floating mb-3">
+      <textarea class="form-control" id="description" name="description" placeholder="Task description" [(ngModel)]="newTask.description"></textarea>
+      <label for="description">Task Description</label>
+    </div>
+    <div class="form-floating mb-3">
+      <input type="date" class="form-control" id="deadline" name="deadline" [(ngModel)]="newTask.deadline">
+      <label for="deadline">Task Deadline</label>
+    </div>
+
+    <button type="button" class="btn btn-secondary me-2" routerLink="/tasks">Mégse</button>
+    <button type="submit" class="btn btn-primary" (click)="addTask()">Hozzáadás</button>
+  </form>
+</div>
