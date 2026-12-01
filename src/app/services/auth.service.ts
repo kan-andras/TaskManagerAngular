@@ -34,7 +34,15 @@ export class AuthService {
 
     logout(){
         sessionStorage.removeItem(this.tokenName);
+        localStorage.removeItem(this.tokenName);
         this.isLoggedIn.next(false);
+    }
+
+    refreshToken(token: string){
+        sessionStorage.setItem(this.tokenName, token);
+        if (localStorage.getItem(this.tokenName)) {
+            localStorage.setItem(this.tokenName, token);
+        }
     }
 
     storeUser(token: string){

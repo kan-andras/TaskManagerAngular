@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { User } from '../interfaces/user';
 
 @Injectable({
   providedIn: 'root',
@@ -38,6 +39,18 @@ export class ApiService {
     }
 
     //private routes
+    updateProfile(data: { name: string; email: string }){
+      return this.http.post<{
+        message: string;
+        token: string;
+        user: Pick<User, 'id' | 'name' | 'email' | 'role'>;
+      }>(`${this.server}/users/change-profile`, data, this.tokenHeader());
+    }
+
+    deleteProfile(){
+      return this.http.delete<{ message: string }>(`${this.server}/users/me`, this.tokenHeader());
+    }
+
     selectAll(table: string){
       return this.http.get(`${this.server}/${table}`, this.tokenHeader()); 
     }

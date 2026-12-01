@@ -1,4 +1,56 @@
 <div class="col-lg-6 offset-lg-3 py-5">
-  <h3>Profile</h3>
-  <p>Under contruction....</p>
+  <h3>Profil</h3>
+  @if (user) {
+    @if (isEditing) {
+      <form (ngSubmit)="saveProfile()">
+        <div class="mb-3">
+          <label for="profileName" class="form-label">Név</label>
+          <input id="profileName" name="name" class="form-control" [(ngModel)]="nameDraft" required>
+        </div>
+        <div class="mb-3">
+          <label for="profileEmail" class="form-label">E-mail</label>
+          <input id="profileEmail" name="email" type="email" class="form-control" [(ngModel)]="emailDraft" required>
+        </div>
+        <button class="btn btn-primary me-2" type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Mentés...' : 'Mentés' }}
+        </button>
+        <button class="btn btn-secondary" type="button" (click)="cancelEdit()" [disabled]="isSaving">Mégse</button>
+      </form>
+    } @else {
+      <table class="table table-striped">
+        <tbody>
+          @if (user.id !== undefined || user.ID !== undefined) {
+            <tr>
+              <th scope="row">Azonosító</th>
+              <td>{{ user.id ?? user.ID }}</td>
+            </tr>
+          }
+          <tr>
+            <th scope="row">Név</th>
+            <td>{{ user.name }}</td>
+          </tr>
+          <tr>
+            <th scope="row">E-mail</th>
+            <td>{{ user.email }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Szerepkör</th>
+            <td>{{ user.role }}</td>
+          </tr>
+          @if (user.created_at) {
+            <tr>
+              <th scope="row">Regisztráció dátuma</th>
+              <td>{{ user.created_at }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <button class="btn btn-primary me-2" type="button" (click)="editProfile()" [disabled]="isDeleting">Profil szerkesztése</button>
+      <button class="btn btn-danger" type="button" (click)="deleteProfile()" [disabled]="isDeleting">
+        {{ isDeleting ? 'Törlés...' : 'Profil törlése' }}
+      </button>
+    }
+  } @else {
+    <p class="alert alert-info">Nincs megjeleníthető felhasználói adat.</p>
+  }
 </div>
