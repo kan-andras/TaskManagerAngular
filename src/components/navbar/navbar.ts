@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterModule, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../app/services/auth.service';
 import { OnInit } from '@angular/core';
+import { ChangeDetectorRef, inject } from '@angular/core';
 
 
 @Component({
@@ -19,14 +20,13 @@ export class Navbar implements OnInit {
   loggedUser: string = '';
   isLoggedIn: boolean = false;
 
+  private cdr = inject(ChangeDetectorRef);
+
   ngOnInit() {
-    this.auth.isloggedIn$.subscribe((res) => {
-      this.isLoggedIn = res;
-      if (res) {
-        this.loggedUser = this.auth.loggedUser().name;
-      } else {
-        this.loggedUser = '';
-      }
+    this.auth.user$.subscribe((user) => {
+      this.isLoggedIn = !!user;
+      this.loggedUser = user?.name ?? '';
+      this.cdr.markForCheck();
     });
   }
 }

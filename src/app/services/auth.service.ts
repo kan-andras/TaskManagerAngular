@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { User } from '../interfaces/user';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +13,8 @@ export class AuthService {
 
     private isLoggedIn = new BehaviorSubject<boolean>(this.hasToken());
     isloggedIn$ = this.isLoggedIn.asObservable();
+    private currentUser = new BehaviorSubject<Partial<User> | null>(this.loggedUser());
+    user$ = this.currentUser.asObservable();
 
     hasToken(): boolean {
        const session = sessionStorage.getItem(this.tokenName);
@@ -29,12 +32,14 @@ export class AuthService {
     login(token: string){
         sessionStorage.setItem(this.tokenName, token);
         localStorage.removeItem(this.tokenName);
+        this.currentUser.next(this.loggedUser());
         this.isLoggedIn.next(true);
     }
 
     logout(){
         sessionStorage.removeItem(this.tokenName);
         localStorage.removeItem(this.tokenName);
+        this.currentUser.next(null);
         this.isLoggedIn.next(false);
     }
 
@@ -43,6 +48,7 @@ export class AuthService {
         if (localStorage.getItem(this.tokenName)) {
             localStorage.setItem(this.tokenName, token);
         }
+        this.currentUser.next(this.loggedUser());
     }
 
     storeUser(token: string){
