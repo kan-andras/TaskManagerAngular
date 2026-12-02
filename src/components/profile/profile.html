@@ -19,7 +19,7 @@
     } @else {
       <table class="table table-striped">
         <tbody>
-          @if (user.id !== undefined || user.ID !== undefined) {
+          @if (user.id !== undefined || user.id !== undefined) {
             <tr>
               <th scope="row">Azonosító</th>
               <td>{{ user.id ?? user.ID }}</td>
@@ -50,6 +50,31 @@
         {{ isDeleting ? 'Törlés...' : 'Profil törlése' }}
       </button>
     }
+
+    <section class="mt-5">
+      <h4>Jelszó módosítása</h4>
+      <form (ngSubmit)="changePassword()">
+        <table class="table table-striped">
+          <tbody>
+            <tr>
+              <th scope="row"><label for="oldPassword">Régi jelszó</label></th>
+              <td><input id="oldPassword" name="oldPassword" type="password" class="form-control" [(ngModel)]="oldPassword" autocomplete="current-password" required></td>
+            </tr>
+            <tr>
+              <th scope="row"><label for="newPassword">Új jelszó</label></th>
+              <td><input id="newPassword" name="newPassword" type="password" class="form-control" [(ngModel)]="newPassword" autocomplete="new-password" required></td>
+            </tr>
+            <tr>
+              <th scope="row"><label for="confirmPassword">Új jelszó megerősítése</label></th>
+              <td><input id="confirmPassword" name="confirmPassword" type="password" class="form-control" [(ngModel)]="confirmPassword" autocomplete="new-password" required></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="btn btn-primary" type="submit" [disabled]="isChangingPassword">
+          {{ isChangingPassword ? 'Módosítás...' : 'Jelszó módosítása' }}
+        </button>
+      </form>
+    </section>
   } @else {
     <p class="alert alert-info">Nincs megjeleníthető felhasználói adat.</p>
   }

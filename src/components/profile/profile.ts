@@ -17,8 +17,12 @@ export class Profile {
   isEditing = false;
   isSaving = false;
   isDeleting = false;
+  isChangingPassword = false;
   nameDraft = '';
   emailDraft = '';
+  oldPassword = '';
+  newPassword = '';
+  confirmPassword = '';
 
   constructor(
     private authService: AuthService,
@@ -63,6 +67,38 @@ export class Profile {
         this.isSaving = false;
         const detail = error.error?.error;
         this.messageService.show('error', 'Nem sikerült módosítani a profilt', detail || 'Kérlek próbáld újra.', 'bi-exclamation-circle');
+      }
+    });
+  }
+
+  changePassword() {
+    if (!this.oldPassword || !this.newPassword || !this.confirmPassword) {
+      this.messageService.show('error', 'Hiányzó adat', 'Tölts ki minden jelszómezőt.', 'bi-exclamation-circle');
+      return;
+    }
+
+    if (this.newPassword !== this.confirmPassword) {
+      this.messageService.show('error', 'A jelszavak nem egyeznek', 'Ellenőrizd az új jelszót és a megerősítést.', 'bi-exclamation-circle');
+      return;
+    }
+
+    this.isChangingPassword = true;
+    this.apiService.changePassword({
+      oldPassword: this.oldPassword,
+      newPassword: this.newPassword,
+      confirmPassword: this.confirmPassword,
+    }).subscribe({
+      next: (response) => {
+        this.oldPassword = '';
+        this.newPassword = '';
+        this.confirmPassword = '';
+        this.isChangingPassword = false;
+        this.messageService.show('success', 'Sikeres jelszómódosítás', response.message || 'A jelszavad megváltozott.', 'bi-check-circle');
+      },
+      error: (error) => {
+        this.isChangingPassword = false;
+        const detail = error.error?.error;
+        this.messageService.show('error', 'Nem sikerült módosítani a jelszót', detail || 'Ellenőrizd a régi jelszót, majd próbáld újra.', 'bi-exclamation-circle');
       }
     });
   }

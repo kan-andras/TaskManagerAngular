@@ -47,6 +47,10 @@ export class ApiService {
       }>(`${this.server}/users/change-profile`, data, this.tokenHeader());
     }
 
+    changePassword(data: { oldPassword: string; newPassword: string; confirmPassword: string }){
+      return this.http.post<{ message: string }>(`${this.server}/users/change-password`, data, this.tokenHeader());
+    }
+
     deleteProfile(){
       return this.http.delete<{ message: string }>(`${this.server}/users/me`, this.tokenHeader());
     }
