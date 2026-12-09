@@ -1,5 +1,5 @@
 export const environment = {
-  production: true,
+  production: false,
   serverUrl: 'http://localhost:3000/api',
   tokenName: 'TM2026',
 };
