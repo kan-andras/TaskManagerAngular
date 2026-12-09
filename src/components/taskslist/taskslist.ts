@@ -24,6 +24,13 @@ export class Taskslist {
 
   @Input() tasks: TaskItem[] = [];
   moment = moment;
+  editingTask: TaskItem | null = null;
+  editForm = {
+    title: '',
+    description: '',
+    deadline: '',
+    completed: false,
+  };
 
   @Output() taskAdded = new EventEmitter<TaskItem>();
   @Output() taskUpdated = new EventEmitter<TaskItem>();
@@ -34,7 +41,32 @@ export class Taskslist {
   }
 
   editTask(task: TaskItem){
-    this.taskUpdated.emit(task);
+    this.editingTask = task;
+    this.editForm = {
+      title: task.title,
+      description: task.description || '',
+      deadline: task.deadline ? moment(task.deadline).format('YYYY-MM-DD') : '',
+      completed: task.completed,
+    };
+  }
+
+  saveTask(){
+    if (!this.editingTask || !this.editForm.title.trim()) {
+      return;
+    }
+
+    this.taskUpdated.emit({
+      ...this.editingTask,
+      title: this.editForm.title.trim(),
+      description: this.editForm.description.trim(),
+      deadline: this.editForm.deadline,
+      completed: this.editForm.completed,
+    });
+    this.cancelEdit();
+  }
+
+  cancelEdit(){
+    this.editingTask = null;
   }
 
   deleteTask(task: TaskItem){

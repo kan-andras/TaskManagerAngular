@@ -45,14 +45,35 @@ export class Tasks implements OnInit {
     this.router.navigate(['add-task']);
   }
   
-  updateTask() {
-    // Logic to update an existing task
-    this.router.navigate(['update-task']);
+  updateTask(task: TaskItem) {
+    this.ApiService.update('tasks', task.ID, {
+      title: task.title,
+      description: task.description || null,
+      deadline: task.deadline || null,
+      completed: task.completed,
+    }).subscribe({
+      next: () => {
+        this.tasks = this.tasks.map((currentTask) => currentTask.ID === task.ID ? task : currentTask);
+        this.messageService.show('success', 'Sikeres módosítás', 'A feladat adatai frissültek.', 'bi-check-circle');
+      },
+      error: (error) => {
+        const detail = error.error?.error;
+        this.messageService.show('error', 'Hiba a feladat módosítása során', detail || 'A feladat módosítása sikertelen volt. Kérlek próbáld újra.', 'bi-exclamation-circle');
+      }
+    });
   }
 
-  deleteTask() {
-    // Logic to delete a task
-    this.router.navigate(['delete-task']);
+  deleteTask(task: TaskItem) {
+    this.ApiService.delete('tasks', task.ID).subscribe({
+      next: () => {
+        this.tasks = this.tasks.filter((currentTask) => currentTask.ID !== task.ID);
+        this.messageService.show('success', 'Sikeres törlés', 'A feladat törlésre került.', 'bi-check-circle');
+      },
+      error: (error) => {
+        const detail = error.error?.error;
+        this.messageService.show('error', 'Hiba a feladat törlése során', detail || 'A feladat törlése sikertelen volt. Kérlek próbáld újra.', 'bi-exclamation-circle');
+      }
+    });
   }
 
 }

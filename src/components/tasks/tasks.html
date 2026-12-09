@@ -3,6 +3,6 @@
   <app-taskslist 
   [tasks]="tasks" 
   (taskAdded)="addTask()" 
-  (taskUpdated)="updateTask()" 
-  (taskDeleted)="deleteTask()"></app-taskslist>
+  (taskUpdated)="updateTask($event)" 
+  (taskDeleted)="deleteTask($event)"></app-taskslist>
 </div>

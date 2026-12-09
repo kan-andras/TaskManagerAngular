@@ -65,9 +65,13 @@ export class ApiService {
       return this.http.post(`${this.server}/${table}`, data, this.tokenHeader());
     }
 
-    update(){}
+    update(table: string, id: number, data: object){
+      return this.http.put(`${this.server}/${table}/${id}`, data, this.tokenHeader());
+    }
 
-    delete(){}
+    delete(table: string, id: number){
+      return this.http.delete(`${this.server}/${table}/${id}`, this.tokenHeader());
+    }
 
     deleteAll(){}
 
